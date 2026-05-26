@@ -1,0 +1,5 @@
+0|Necrozma-Dusk|Fogo|335|470.08|16.41|41|['Água', 'Terrestre', 'Pedra']|['Inseto', 'Planta', 'Gelo', 'Aço']
+1|Oricorio-Sensu|Sombrio|380|816.47|5.13|21|['Lutador', 'Fada']|['Fantasma', 'Psíquico']
+2|Electrode-Hisui|Fantasma|223|327.33|8.01|74|['Fantasma', 'Sombrio']|['Fantasma', 'Psíquico']
+3|Breloom|Fada|313|35.93|4.81|21|['Venenoso', 'Aço']|['Sombrio', 'Dragão', 'Lutador']
+4|Pincurchin|Gelo|237|399.7|9.71|3|['Fogo', 'Lutador', 'Pedra', 'Aço']|['Planta', 'Terrestre', 'Voador', 'Dragão']
