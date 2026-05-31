@@ -1,8 +1,13 @@
-from classes.pokemon import Pokemon # Importando a classe Pokemon
+# src/services/pokemon.py
+
 import random # Importando a biblioteca random para escolhas aleatórias
 import requests # Importando requests para requisições http
 import time # Importanto time para poder analisar o tempo de demora
-from classes.pokemon import pokemon_types
+
+from src.models.pokemon import Pokemon
+from src.utils.terminal import clear
+from src.models.pokemon import pokemon_types
+
 
 '''
 Ao meu grupo: O que seria essa API que usei em "pokemon_names()"?
@@ -33,7 +38,7 @@ def generate_pokemons(qtd: int):
     start = time.time()
 
     # Criando um novo arquivo de texto
-    with open("pokemons.txt", "w") as file:
+    with open("data/pokemons.txt", "w") as file:
         names = pokemon_names() # Pegando o nome de todos os pokémons
 
         for i in range(0, qtd): # Criando um pokémon novo "qtd" vezes
@@ -42,6 +47,7 @@ def generate_pokemons(qtd: int):
             index = i
             hp = random.randint(75, 750)
             vel = random.randint(0, 100)
+            strength = random.randint(1, 200)
             weight_kg = round(random.uniform(0, 1000), 2)
             height_m = round(random.uniform(0, 20), 2)
             name = random.choice(names)
@@ -49,7 +55,7 @@ def generate_pokemons(qtd: int):
             weak = pokemon_type["weak"]
             strong = pokemon_type["strong"]
 
-            file.write(f"{index}|{name}|{typo}|{hp}|{weight_kg}|{height_m}|{vel}|{weak}|{strong}\n")
+            file.write(f"{index}|{name}|{typo}|{hp}|{strength}|{weight_kg}|{height_m}|{vel}|{weak}|{strong}\n")
 
     # Pegando o tempo que demorou
     elapsed_time = round(((time.time()) - start), 3)
@@ -62,20 +68,21 @@ def read_pokemons():
     start = time.time()
     all_pokemons = []
     
-    file = open("pokemons.txt", "r")
+    file = open("data/pokemons.txt", "r")
     for line in file: # Pegando as informações do arquivo separadas por ", "
-        index, name, typo, hp, weight_kg, height_m, vel, weak, strong = line.split("|")
+        index, name, typo, hp, strength, weight_kg, height_m, vel, weak, strong = line.split("|")
 
         new_pokemon = Pokemon(
-            index = index,
+            index = int(index),
             name = name,
             typo = typo,
-            hp = hp,
-            weight_kg = weight_kg,
-            height_m = height_m,
-            vel = vel,
-            weak = weak,
-            strong = strong
+            hp = int(hp),
+            strength = int(strength),
+            weight_kg = float(weight_kg),
+            height_m = float(height_m),
+            vel = int(vel),
+            strong = strong,
+            weak = weak
         )
 
         all_pokemons.append(new_pokemon) # Armazenando tudo numa lista bonitinha
@@ -87,3 +94,9 @@ def read_pokemons():
     # Pegando o tempo que demorou
 
     return all_pokemons # Retornando todos os pokémons salvos
+
+def menu_generate(qtd_pokemons):
+    generate_pokemons(qtd_pokemons)
+    clear()
+    print(f"{qtd_pokemons} Pokémons foram gerados com sucesso.")
+    input("Pressione ENTER para retornar ao menu.")

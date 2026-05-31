@@ -1,13 +1,27 @@
-# Importando as funções para uso
-from classes.functions.pokemon_functions import generate_pokemons
-from classes.functions.pokemon_functions import read_pokemons
+# main.py
 
-generate_pokemons(5) # Gerando 5 pokémons
+from src.services.pokemon import generate_pokemons, read_pokemons
+from src.services.player import get_player, get_bot
+from src.utils.interface import menu
+from src.utils.terminal import clear
 
-all_pokemons = read_pokemons() # Lendo 5 pokémons
+import time
 
-print("\nRESULTADOS")
+def main():
+    print("Processando dados. Aguarde...")
+    time.sleep(1.5)
+    clear()
+    
+    generate_pokemons(18)
 
-# Imprimindo todos só pra teste
-for i in range(0, len(all_pokemons)):
-    print(f"{all_pokemons[i].name}: {all_pokemons[i].typo}, {all_pokemons[i].hp}hp, {all_pokemons[i].vel}spd")
+    input("Pressione ENTER para continuar.\n")
+    clear()
+
+    player = get_player()
+    cpu = get_bot()
+
+    menu(player, cpu)
+
+
+clear()
+main()

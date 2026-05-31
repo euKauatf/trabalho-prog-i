@@ -1,15 +1,18 @@
+# src/models/pokemon.py
+
 # Classe Pokemon -> Nossa entidade principal
 class Pokemon:
-    def __init__(self, index: int, name: str, typo: list, hp: int, weight_kg: float, height_m: float, vel: int, weak: list, strong: list):
+    def __init__(self, index: int, name: str, typo: list, hp: int, strength: int, vel: int, weight_kg: float, height_m: float, weak: list, strong: list):
         self.index = index
         self.name = name
         self.typo = typo
         self.hp = hp
+        self.strength = strength
+        self.vel = vel
         self.weight_kg = weight_kg
         self.height_m = height_m
-        self.vel = vel
-        self.weak = weak
         self.strong = strong
+        self.weak = weak
 
 # TIpos do pokémon (aleatório, não tá pegando pelo nome na API não)
 pokemon_types = [

@@ -1,0 +1,2 @@
+0|Jangmo-O|Lutador|507|27|444.87|0.58|32|['Psíquico', 'Voador', 'Fada']|['Normal', 'Pedra', 'Sombrio', 'Gelo']
+1|Woobat|Dragão|172|9|182.81|11.76|55|['Gelo', 'Dragão', 'Fada']|['Dragão']
