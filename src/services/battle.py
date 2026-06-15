@@ -1,20 +1,24 @@
 # src/services/battle.py
 
-from src.services.pokemon import read_pokemons
+from src.services.pokemon import read_pokemons # Importando a função de ler os pokémons
 from src.utils.terminal import clear
 import time
-import random
+import random # Importando random para escolher o pokémon da CPU e pra ataques
 
+# -> -> -> -> ->  -> -> -> -> -> ->
+# <- Função pra escolher pokemon ->
+# <- <- <- <- <-  <- <- <- <- <- <-
 def choose_pokemon():    
     all_pokemons = read_pokemons()
     section = "O"
     previous = 0
     page = 1
-    poke_out = (len(all_pokemons) % 5)
-    max_page = int(len(all_pokemons)//5)
+    poke_out = (len(all_pokemons) % 5) # Pokémons que sobraram depois de dividir por 5, pra calcular o número de páginas
+    max_page = int(len(all_pokemons)//5) # Número de páginas, considerando página com 5 pokémons.
     if (poke_out != 0):
         max_page += 1
 
+    # Loop para mostrar os pokémons em páginas de 5, e escolher o pokémon do player
     while (not (section.isnumeric())):
         clear()
         print("====================================POKEMONS====================================")
@@ -25,6 +29,7 @@ def choose_pokemon():
                 print()
         print(f"===================================PÁGINA {page}/{max_page}===================================\n")
         
+        # Validando a escolha do player, se é pra avançar, retroceder ou escolher um pokémon pelo index
         section = input("Digite (A) para retroceder a página, (D) para avançar, ou o index do Pokémon\nEscolha: ").upper()
 
         if (section == "D"):
@@ -41,6 +46,7 @@ def choose_pokemon():
             else:
                 previous -= 5
                 page -= 1
+
         elif (section.isnumeric()):
             if (int(section) < len(all_pokemons)):
                 pokeuser_id = int(section)
@@ -52,6 +58,7 @@ def choose_pokemon():
             print("Por favor, digite uma opção válida.")
             time.sleep(1.5)
 
+    # Validando a escolha do pokémon do player, se é o que ele quer mesmo
     validate = "N/A"
     while (validate != "S"):
         if (validate == "N"):
@@ -66,6 +73,7 @@ def choose_pokemon():
 
     print(f"{all_pokemons[pokeuser_id].name} escolhido.")
 
+    # Escolhendo o pokémon da CPU, garantindo que seja diferente do do player
     available_indices = [p.index for p in all_pokemons if p.index != pokeuser_id]
     pokecpu_id = int(random.choice(available_indices))
 
@@ -75,6 +83,10 @@ def choose_pokemon():
 
     return pokeuser_id, pokecpu_id
 
+
+# -> -> -> -> ->  -> -> -> -> ->
+# <- Função que cria o player ->
+# <- <- <- <- <-  <- <- <- <- <-
 def pokemon_battle(player, cpu):
     all_pokemons, player_pokemon, cpu_pokemon, player_flee, cpu_flee, turn, player_dodging, cpu_dodging = reset_battle(player, cpu)
 
@@ -88,6 +100,7 @@ def pokemon_battle(player, cpu):
 - {cpu_pokemon.name} (HP: {cpu_pokemon.hp})
 =========STATUS=========\n''')
 
+        # TURNO DO PLAYER é quando turn = 0
         if (turn == 0):
             cpu_flee = random.randint(0, 20)
             print("=======SEU TURNO=======")
@@ -115,6 +128,8 @@ Escolha: '''))
                 print("Comando não encontrado. Tente novamente")
                 time.sleep(1.5)
 
+
+        # TURNO DA CPU é quando turn = 1
         elif (turn == 1):
             print(f"======TURNO DA CPU======")
 
@@ -132,9 +147,14 @@ Escolha: '''))
                 turn = 0
             time.sleep(3.5)
 
+        # CONDIÇÕES DE VITÓRIA
         victory_conditions(player, player_pokemon, cpu, cpu_pokemon, player_flee, cpu_flee)
+
     input("Digite ENTER para encerrar a batalha.")
 
+# -> -> -> -> ->  -> -> -> -> ->
+# <- Função que reseta rounds ->
+# <- <- <- <- <-  <- <- <- <- <-
 def reset_battle(player, cpu):
     all_pokemons = read_pokemons()
     player_pokemon = all_pokemons[player.pokemon_id]
@@ -150,6 +170,7 @@ def reset_battle(player, cpu):
 
     return all_pokemons, player_pokemon, cpu_pokemon, player_flee, cpu_flee, turn, player_dodging, cpu_dodging
 
+
 def player_loose(player, cpu):
     player.looses += 1
     cpu.wins += 1
@@ -164,6 +185,8 @@ def now_status(player, cpu):
     print("\n=== PLACAR GERAL ===")
     print(f"{player.name}: {player.wins} vitórias e {player.looses} derrotas.")
     print(f"{cpu.name}: {cpu.wins} vitórias e {cpu.looses} derrotas.")
+
+
 
 def attack(attacker, target, target_is_dodging):
     if target_is_dodging:
@@ -184,6 +207,8 @@ def attack(attacker, target, target_is_dodging):
 
     print(f"{target.name} agora possui {target.hp} de vida!")
 
+
+
 def esquivar(pokemon):
     print(f"{pokemon.name} tentou se esquivar!")
     esquiva = random.randint(0, 3)
@@ -195,6 +220,8 @@ def esquivar(pokemon):
     else:
         print("Mas sem sucesso...")
         return False
+
+
 
 def fugir():
     fs = int(input("Você tem certeza disso? Fugir contabilizará como derrota. Digite (0) para não e (1) para sim.\n"))

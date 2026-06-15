@@ -3,10 +3,11 @@
 import random # Importando a biblioteca random para escolhas aleatórias
 import requests # Importando requests para requisições http
 import time # Importanto time para poder analisar o tempo de demora
+import os # Importando os para criar arquivos
 
-from src.models.pokemon import Pokemon
-from src.utils.terminal import clear
-from src.models.pokemon import pokemon_types
+from src.models.pokemon import Pokemon # Importando a classe Pokemon para criar eles
+from src.utils.terminal import clear # Importando a função de limpar o terminal
+from src.models.pokemon import pokemon_types # Importando os tipos de pokémon (fogo água e tals)
 
 
 '''
@@ -38,6 +39,7 @@ def generate_pokemons(qtd: int):
     start = time.time()
 
     # Criando um novo arquivo de texto
+    os.makedirs("data", exist_ok=True)
     with open("data/pokemons.txt", "w") as file:
         names = pokemon_names() # Pegando o nome de todos os pokémons
 
@@ -95,8 +97,12 @@ def read_pokemons():
 
     return all_pokemons # Retornando todos os pokémons salvos
 
+# -> ->  -> -> -> -> -> ->  -> -> -> ->
+# <- Função que gera os poke no menu ->
+# <- <-  <- <- <- <- <- <-  <- <- <- <-
 def menu_generate(qtd_pokemons):
     generate_pokemons(qtd_pokemons)
     clear()
+    
     print(f"{qtd_pokemons} Pokémons foram gerados com sucesso.")
     input("Pressione ENTER para retornar ao menu.")
